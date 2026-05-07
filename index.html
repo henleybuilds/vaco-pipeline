@@ -21,92 +21,119 @@
     --border: #DDD5C4;
   }
   body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); font-size: 16px; line-height: 1.7; }
-  .page { max-width: 860px; margin: 0 auto; padding: 0 2rem 4rem; }
+  .page { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem; }
 
-  .hero { background: var(--navy); color: white; padding: 3rem 2rem 2.5rem; margin: 0 -2rem 3rem; position: relative; overflow: hidden; }
+  /* HERO */
+  .hero { background: var(--navy); color: white; padding: 3rem 1.5rem 2.5rem; margin: 0 -1.5rem 3rem; position: relative; overflow: hidden; }
   .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.15); }
   .hero::after { content: ''; position: absolute; bottom: -80px; left: 40px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.1); }
   .hero-label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
-  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 2.8rem; font-weight: 400; line-height: 1.15; margin-bottom: 1rem; color: white; }
-  .hero-sub { color: rgba(255,255,255,0.65); font-size: 16px; max-width: 520px; line-height: 1.6; }
-  .hero-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 2rem; flex-wrap: wrap; }
-  .hero-meta-item { font-size: 14px; color: rgba(255,255,255,0.5); }
-  .hero-meta-item strong { display: block; color: white; font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 400; line-height: 1.15; margin-bottom: 1rem; color: white; }
+  .hero-sub { color: rgba(255,255,255,0.65); font-size: clamp(15px, 2.5vw, 16px); max-width: 520px; line-height: 1.6; }
+  .hero-meta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .hero-meta-item { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .hero-meta-item strong { display: block; color: white; font-size: 14px; font-weight: 500; margin-bottom: 2px; }
 
+  /* SECTIONS */
   .section { margin-bottom: 3rem; }
-  .section-label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-  .section h2 { font-family: 'DM Serif Display', serif; font-size: 1.7rem; font-weight: 400; color: var(--navy); margin-bottom: 1.25rem; line-height: 1.25; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.4rem, 4vw, 1.7rem); font-weight: 400; color: var(--navy); margin-bottom: 1.25rem; line-height: 1.25; }
 
+  /* PIPELINE */
   .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
-  .pipeline-step { background: white; padding: 1.5rem; position: relative; }
+  .pipeline-step { background: white; padding: 1.25rem; position: relative; }
   .pipeline-step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 18px; z-index: 2; background: white; padding: 2px 4px; }
-  .step-num { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.5rem; }
-  .step-title { font-weight: 500; font-size: 17px; color: var(--navy); margin-bottom: 0.4rem; }
-  .step-desc { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
-  .step-tool { margin-top: 0.75rem; display: inline-block; font-family: 'DM Mono', monospace; font-size: 12px; background: var(--cream-dark); color: var(--text-mid); padding: 3px 8px; border-radius: 4px; }
+  .step-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .step-title { font-weight: 500; font-size: 16px; color: var(--navy); margin-bottom: 0.3rem; }
+  .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .step-tool { margin-top: 0.6rem; display: inline-block; font-family: 'DM Mono', monospace; font-size: 11px; background: var(--cream-dark); color: var(--text-mid); padding: 3px 8px; border-radius: 4px; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
   .card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-  .card-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 16px; }
-  .card h3 { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+  .card-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 15px; }
+  .card h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 0.35rem; }
   .card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
 
-  .sheet-preview { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; }
+  /* SHEET */
+  .sheet-preview { background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; overflow-x: auto; }
+  .sheet-inner { min-width: 600px; }
   .sheet-header { background: var(--navy); padding: 0.75rem 1rem; display: flex; gap: 0.5rem; align-items: center; }
-  .sheet-header-cell { font-family: 'DM Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; flex: 1; min-width: 0; }
+  .sheet-header-cell { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; flex: 1; min-width: 0; }
   .sheet-header-cell.wide { flex: 2; }
-  .sheet-row { display: flex; gap: 0.5rem; align-items: center; padding: 0.7rem 1rem; border-bottom: 1px solid var(--cream-dark); font-size: 14px; }
+  .sheet-row { display: flex; gap: 0.5rem; align-items: center; padding: 0.65rem 1rem; border-bottom: 1px solid var(--cream-dark); font-size: 13px; }
   .sheet-row:last-child { border-bottom: none; }
   .sheet-row:nth-child(even) { background: var(--cream); }
   .sheet-cell { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark); }
   .sheet-cell.wide { flex: 2; }
   .sheet-cell.muted { color: var(--text-muted); }
-  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 13px; font-weight: 500; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 12px; font-weight: 500; }
   .badge-direct { background: #E8F5EE; color: #1B6B3A; }
   .badge-recruiter { background: var(--red-light); color: var(--red); }
   .badge-new { background: #E8F5EE; color: #1B6B3A; }
   .badge-last { background: var(--red-light); color: var(--red); }
 
-  .sources-table { width: 100%; background: white; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 15px; }
+  /* SOURCES TABLE */
+  .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
+  .sources-table { width: 100%; background: white; border-collapse: collapse; font-size: 14px; min-width: 520px; }
   .sources-table thead tr { background: var(--navy); }
-  .sources-table thead th { padding: 0.85rem 1rem; text-align: left; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 400; }
+  .sources-table thead th { padding: 0.85rem 1rem; text-align: left; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 400; white-space: nowrap; }
   .sources-table tbody tr { border-bottom: 1px solid var(--cream-dark); }
   .sources-table tbody tr:last-child { border-bottom: none; }
   .sources-table tbody tr:nth-child(even) { background: var(--cream); }
   .sources-table td { padding: 0.85rem 1rem; color: var(--text-dark); vertical-align: middle; }
   .sources-table td.muted { color: var(--text-muted); }
-  .status-built { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: #1B6B3A; background: #E8F5EE; padding: 3px 10px; border-radius: 4px; }
-  .status-testing { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: var(--red); background: var(--red-light); padding: 3px 10px; border-radius: 4px; }
+  .status-built { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: #1B6B3A; background: #E8F5EE; padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
+  .status-testing { display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; color: var(--red); background: var(--red-light); padding: 3px 10px; border-radius: 4px; white-space: nowrap; }
 
+  /* CALLOUT */
   .callout { background: white; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; font-size: 15px; color: var(--text-mid); line-height: 1.7; }
   .callout strong { color: var(--navy); font-weight: 500; }
 
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
   .pricing-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; }
-  .pricing-tool { font-size: 14px; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .pricing-tool { font-size: 13px; color: var(--text-muted); margin-bottom: 0.5rem; }
   .pricing-amount { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--navy); line-height: 1; margin-bottom: 0.25rem; }
   .pricing-note { font-size: 13px; color: var(--text-muted); }
 
-  .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  /* ADD ONS */
+  .addons { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
   .addon { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; border-left: 3px solid var(--gold); }
-  .addon h3 { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+  .addon h3 { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
   .addon p { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.5rem; }
-  .addon-cost { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--gold); }
+  .addon-cost { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold); }
 
-  .closing { background: var(--navy); border-radius: 12px; padding: 2.5rem 2rem; margin-bottom: 3rem; text-align: center; }
-  .closing h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 400; color: white; margin-bottom: 0.75rem; }
-  .closing p { color: rgba(255,255,255,0.6); font-size: 16px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  /* CLOSING */
+  .closing { background: var(--navy); border-radius: 12px; padding: 2.5rem 1.5rem; margin-bottom: 3rem; text-align: center; }
+  .closing h3 { font-family: 'DM Serif Display', serif; font-size: clamp(1.3rem, 4vw, 1.6rem); font-weight: 400; color: white; margin-bottom: 0.75rem; }
+  .closing p { color: rgba(255,255,255,0.6); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
 
+  /* FOOTER */
   .footer { border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
   .footer-left { font-size: 14px; color: var(--text-muted); }
   .footer-left strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
   .footer-stack { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-  .stack-tag { font-family: 'DM Mono', monospace; font-size: 12px; background: var(--cream-dark); color: var(--text-mid); padding: 4px 10px; border-radius: 4px; }
+  .stack-tag { font-family: 'DM Mono', monospace; font-size: 11px; background: var(--cream-dark); color: var(--text-mid); padding: 4px 10px; border-radius: 4px; }
 
-  @media (max-width: 600px) {
+  /* MOBILE */
+  @media (max-width: 640px) {
     .pipeline { grid-template-columns: 1fr; }
-    .pipeline-step::after { display: none; }
-    .hero h1 { font-size: 2rem; }
+    .pipeline-step:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; transform: translateX(-50%); }
+    .pipeline-step { padding: 1rem; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .addons { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 2rem 1.25rem 2rem; }
+    .hero-meta { gap: 1rem; }
+    .section { margin-bottom: 2.5rem; }
+    .callout { font-size: 14px; padding: 1rem 1.25rem; }
+    .closing { padding: 2rem 1.25rem; }
+  }
+
+  @media (max-width: 380px) {
+    .cards { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -174,59 +201,61 @@
     <div class="section-label">02 — The sheet</div>
     <h2>What your team sees every morning.</h2>
     <div class="sheet-preview">
-      <div class="sheet-header">
-        <div class="sheet-header-cell wide">Company</div>
-        <div class="sheet-header-cell wide">Job Title</div>
-        <div class="sheet-header-cell">Location</div>
-        <div class="sheet-header-cell">Lead Type</div>
-        <div class="sheet-header-cell">Posted</div>
-        <div class="sheet-header-cell">Days</div>
-        <div class="sheet-header-cell">Status</div>
-      </div>
-      <div class="sheet-row">
-        <div class="sheet-cell wide">Pilot Company</div>
-        <div class="sheet-cell wide">Sr. Manager, Fuel Accounting</div>
-        <div class="sheet-cell muted">Knoxville, TN</div>
-        <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
-        <div class="sheet-cell muted">3/11/2026</div>
-        <div class="sheet-cell muted">56</div>
-        <div class="sheet-cell"><span class="badge badge-last">🔴 Last Chance</span></div>
-      </div>
-      <div class="sheet-row">
-        <div class="sheet-cell wide">ORNL Federal Credit Union</div>
-        <div class="sheet-cell wide">SVP Controller</div>
-        <div class="sheet-cell muted">Oak Ridge, TN</div>
-        <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
-        <div class="sheet-cell muted">5/1/2026</div>
-        <div class="sheet-cell muted">5</div>
-        <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
-      </div>
-      <div class="sheet-row">
-        <div class="sheet-cell wide">Coulter & Justus, PC</div>
-        <div class="sheet-cell wide">Property Management BD</div>
-        <div class="sheet-cell muted">Knoxville, TN</div>
-        <div class="sheet-cell"><span class="badge badge-recruiter">Recruiter</span></div>
-        <div class="sheet-cell muted">5/1/2026</div>
-        <div class="sheet-cell muted">5</div>
-        <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
-      </div>
-      <div class="sheet-row">
-        <div class="sheet-cell wide">Apex Bank</div>
-        <div class="sheet-cell wide">Commercial Credit Analyst</div>
-        <div class="sheet-cell muted">Knoxville, TN</div>
-        <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
-        <div class="sheet-cell muted">1/9/2026</div>
-        <div class="sheet-cell muted">116</div>
-        <div class="sheet-cell"><span class="badge badge-last">🔴 Last Chance</span></div>
-      </div>
-      <div class="sheet-row">
-        <div class="sheet-cell wide">TCV Trust & Wealth Mgmt</div>
-        <div class="sheet-cell wide">Portfolio Manager</div>
-        <div class="sheet-cell muted">Knoxville, TN</div>
-        <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
-        <div class="sheet-cell muted">4/27/2026</div>
-        <div class="sheet-cell muted">9</div>
-        <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <div class="sheet-header-cell wide">Company</div>
+          <div class="sheet-header-cell wide">Job Title</div>
+          <div class="sheet-header-cell">Location</div>
+          <div class="sheet-header-cell">Lead Type</div>
+          <div class="sheet-header-cell">Posted</div>
+          <div class="sheet-header-cell">Days</div>
+          <div class="sheet-header-cell">Status</div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell wide">Pilot Company</div>
+          <div class="sheet-cell wide">Sr. Manager, Fuel Accounting</div>
+          <div class="sheet-cell muted">Knoxville, TN</div>
+          <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
+          <div class="sheet-cell muted">3/11/2026</div>
+          <div class="sheet-cell muted">56</div>
+          <div class="sheet-cell"><span class="badge badge-last">🔴 Last Chance</span></div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell wide">ORNL Federal Credit Union</div>
+          <div class="sheet-cell wide">SVP Controller</div>
+          <div class="sheet-cell muted">Oak Ridge, TN</div>
+          <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
+          <div class="sheet-cell muted">5/1/2026</div>
+          <div class="sheet-cell muted">5</div>
+          <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell wide">Coulter & Justus, PC</div>
+          <div class="sheet-cell wide">Property Management BD</div>
+          <div class="sheet-cell muted">Knoxville, TN</div>
+          <div class="sheet-cell"><span class="badge badge-recruiter">Recruiter</span></div>
+          <div class="sheet-cell muted">5/1/2026</div>
+          <div class="sheet-cell muted">5</div>
+          <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell wide">Apex Bank</div>
+          <div class="sheet-cell wide">Commercial Credit Analyst</div>
+          <div class="sheet-cell muted">Knoxville, TN</div>
+          <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
+          <div class="sheet-cell muted">1/9/2026</div>
+          <div class="sheet-cell muted">116</div>
+          <div class="sheet-cell"><span class="badge badge-last">🔴 Last Chance</span></div>
+        </div>
+        <div class="sheet-row">
+          <div class="sheet-cell wide">TCV Trust & Wealth Mgmt</div>
+          <div class="sheet-cell wide">Portfolio Manager</div>
+          <div class="sheet-cell muted">Knoxville, TN</div>
+          <div class="sheet-cell"><span class="badge badge-direct">Direct</span></div>
+          <div class="sheet-cell muted">4/27/2026</div>
+          <div class="sheet-cell muted">9</div>
+          <div class="sheet-cell"><span class="badge badge-new">🟢 New</span></div>
+        </div>
       </div>
     </div>
     <div class="cards">
@@ -246,70 +275,72 @@
   <div class="section">
     <div class="section-label">03 — Job board sources</div>
     <h2>What's built. What's available.</h2>
-    <table class="sources-table">
-      <thead>
-        <tr>
-          <th>Source</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Est. Cost</th>
-          <th>Best for</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Indeed</strong></td>
-          <td class="muted">Major job board</td>
-          <td><span class="status-built">✓ Built & tested</span></td>
-          <td class="muted">$6 / 1,000 jobs</td>
-          <td class="muted">Accounting, finance, operations</td>
-        </tr>
-        <tr>
-          <td><strong>LinkedIn + Indeed + Glassdoor + Google Jobs + ZipRecruiter</strong></td>
-          <td class="muted">Multi-board bundle</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">$3 / 1,000 jobs</td>
-          <td class="muted">Broadest coverage in one run</td>
-        </tr>
-        <tr>
-          <td><strong>Google Jobs</strong></td>
-          <td class="muted">Aggregator</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">Pay per result</td>
-          <td class="muted">Pulls from 20+ boards at once</td>
-        </tr>
-        <tr>
-          <td><strong>Dice.com</strong></td>
-          <td class="muted">Tech focused</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">Pay per result</td>
-          <td class="muted">IT, engineering, tech roles</td>
-        </tr>
-        <tr>
-          <td><strong>Wellfound (AngelList)</strong></td>
-          <td class="muted">Startup focused</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">Pay per result</td>
-          <td class="muted">Startup and growth companies</td>
-        </tr>
-        <tr>
-          <td><strong>Glassdoor</strong></td>
-          <td class="muted">Major job board</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">Pay per result</td>
-          <td class="muted">Includes salary and company ratings</td>
-        </tr>
-        <tr>
-          <td><strong>Workday</strong></td>
-          <td class="muted">Company career pages</td>
-          <td><span class="status-testing">Requires testing</span></td>
-          <td class="muted">Pay per result</td>
-          <td class="muted">Direct company posts only, zero recruiter noise</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="sources-table">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Est. Cost</th>
+            <th>Best for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Indeed</strong></td>
+            <td class="muted">Major job board</td>
+            <td><span class="status-built">✓ Built & tested</span></td>
+            <td class="muted">$6 / 1,000 jobs</td>
+            <td class="muted">Accounting, finance, operations</td>
+          </tr>
+          <tr>
+            <td><strong>LinkedIn + Indeed + Glassdoor + Google Jobs + ZipRecruiter</strong></td>
+            <td class="muted">Multi-board bundle</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">$3 / 1,000 jobs</td>
+            <td class="muted">Broadest coverage in one run</td>
+          </tr>
+          <tr>
+            <td><strong>Google Jobs</strong></td>
+            <td class="muted">Aggregator</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">Pay per result</td>
+            <td class="muted">Pulls from 20+ boards at once</td>
+          </tr>
+          <tr>
+            <td><strong>Dice.com</strong></td>
+            <td class="muted">Tech focused</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">Pay per result</td>
+            <td class="muted">IT, engineering, tech roles</td>
+          </tr>
+          <tr>
+            <td><strong>Wellfound (AngelList)</strong></td>
+            <td class="muted">Startup focused</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">Pay per result</td>
+            <td class="muted">Startup and growth companies</td>
+          </tr>
+          <tr>
+            <td><strong>Glassdoor</strong></td>
+            <td class="muted">Major job board</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">Pay per result</td>
+            <td class="muted">Includes salary and company ratings</td>
+          </tr>
+          <tr>
+            <td><strong>Workday</strong></td>
+            <td class="muted">Company career pages</td>
+            <td><span class="status-testing">Requires testing</span></td>
+            <td class="muted">Pay per result</td>
+            <td class="muted">Direct company posts only, zero recruiter noise</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <div class="callout">
-      <strong>Every source in this list has a confirmed scraper available.</strong> The right choice depends on which boards matter most to your team and the volume you need. Before committing to anything beyond Indeed, I'll test the best available options and come back with real pricing and quality data. The more specific you are about where your leads come from today, the faster we can get the right setup built.
+      <strong>Every source in this list has a confirmed scraper available.</strong> The right choice depends on which boards matter most to your team and the volume you need. Before committing to anything beyond Indeed, I'll test the best available options and come back with real pricing and quality data. The more specific you are about where your leads come from today, the faster I can get the right setup built.
     </div>
   </div>
 
@@ -339,7 +370,7 @@
       </div>
     </div>
     <div class="callout">
-      <strong>Indeed is the only board we've tested and can confirm at $6 per 1,000 jobs.</strong> Every additional board will have its own cost depending on the scraper. At typical volume the total lands between $30–50 per month — that number gets more precise once we know which boards you want to monitor. OpenAI requires a separate API account, not a ChatGPT subscription.
+      <strong>Indeed is the only board I've tested and can confirm at $6 per 1,000 jobs.</strong> Every additional board will have its own cost depending on the scraper. At typical volume the total lands between $30–50 per month — that number gets more precise once I know which boards you want to monitor. OpenAI requires a separate API account, not a ChatGPT subscription.
     </div>
   </div>
 
@@ -347,6 +378,11 @@
     <div class="section-label">05 — Where this goes next</div>
     <h2>Ideas worth building when you're ready.</h2>
     <div class="addons">
+      <div class="addon">
+        <h3>Automated outreach</h3>
+        <p>When a fresh lead comes in that matches criteria you define — company size, role type, location — I can build a workflow that automatically sends a personalized outreach email to the hiring company on your team's behalf.</p>
+        <div class="addon-cost">Requires email tool integration — cost varies by platform</div>
+      </div>
       <div class="addon">
         <h3>Contact enrichment</h3>
         <p>Automatically find the hiring manager name, title, and email for each direct company posting using Apollo.io or ZoomInfo.</p>
@@ -368,11 +404,6 @@
         <div class="addon-cost">No additional cost — sheet change only</div>
       </div>
       <div class="addon">
-        <h3>Territory expansion</h3>
-        <p>Add new cities or states to the Config tab anytime. The system picks them up on the next run with no changes needed.</p>
-        <div class="addon-cost">No additional cost at small volume</div>
-      </div>
-      <div class="addon">
         <h3>CRM integration</h3>
         <p>Push qualified leads directly into Salesforce, HubSpot, or any CRM. Eliminates manual data entry entirely.</p>
         <div class="addon-cost">Depends on CRM and Make plan</div>
@@ -382,7 +413,7 @@
 
   <div class="closing">
     <h3>Have an idea? I can build it.</h3>
-    <p>The core of this system stays the same no matter how it grows. If there's something specific you want it to do — a new source, a different output, a workflow it fits into — bring it up and we'll figure out how to make it work.</p>
+    <p>The core of this system stays the same no matter how it grows. If there's something specific you want it to do — a new source, a different output, a workflow it fits into — bring it up and I'll figure out how to make it work.</p>
   </div>
 
   <div class="footer">
